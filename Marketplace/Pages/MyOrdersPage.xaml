@@ -1,0 +1,41 @@
+﻿<Page x:Class="Marketplace.Pages.MyOrdersPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:Marketplace.Pages"
+      mc:Ignorable="d" 
+      Title="Мои заказы">
+
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <Button Grid.Row="0"
+                Content="Назад в каталог"
+                Style="{StaticResource SecondaryButton}"
+                HorizontalAlignment="Left"
+                Margin="0,0,0,14"
+                Click="BtnBack_Click"/>
+
+        <DataGrid x:Name="OrdersGrid"
+                  Grid.Row="1"
+                  AutoGenerateColumns="False"
+                  IsReadOnly="True"
+                  CanUserAddRows="False"
+                  HeadersVisibility="Column"
+                  RowHeight="42"
+                  FontSize="14">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="№ Заказа" Binding="{Binding OrderID}" Width="100"/>
+                <DataGridTextColumn Header="Дата оформления" Binding="{Binding OrderDate, StringFormat='{}{0:dd.MM.yyyy HH:mm}'}" Width="160"/>
+                <DataGridTextColumn Header="Пункт выдачи (Город)" Binding="{Binding PickupPoints.City}" Width="150"/>
+                <DataGridTextColumn Header="Адрес ПВЗ" Binding="{Binding PickupPoints.Address}" Width="*"/>
+                <DataGridTextColumn Header="Статус заказа" Binding="{Binding OrderStatuses.StatusName}" Width="160"/>
+                <DataGridTextColumn Header="Сумма заказа" Binding="{Binding TotalAmount, StringFormat='{}{0:N2} ₽'}" Width="140"/>
+            </DataGrid.Columns>
+        </DataGrid>
+    </Grid>
+</Page>

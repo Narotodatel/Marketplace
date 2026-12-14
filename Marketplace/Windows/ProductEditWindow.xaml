@@ -1,0 +1,132 @@
+﻿<Window x:Class="Marketplace.Windows.ProductEditWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Marketplace.Windows"
+        Title="Карточка товара"
+        Height="640" Width="540"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="NoResize"
+        Background="{DynamicResource WindowBgBrush}">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <Border Background="{DynamicResource CardBgBrush}"
+                BorderBrush="{DynamicResource BorderBrushMain}"
+                BorderThickness="1"
+                CornerRadius="10"
+                Padding="24"
+                Margin="16">
+            <StackPanel>
+                <TextBlock x:Name="TxtWindowTitle"
+                           Text="Добавление нового товара"
+                           FontSize="20"
+                           FontWeight="Bold"
+                           Margin="0,0,0,16"/>
+
+                <TextBlock Text="Артикул" Margin="0,0,0,4"/>
+                <TextBox x:Name="TxtArticle"
+                         Tag="Например, MP-10005"
+                         ToolTip="Уникальный артикул товара (до 30 символов)"
+                         MaxLength="30"
+                         Margin="0,0,0,10"/>
+
+                <TextBlock Text="Наименование товара" Margin="0,0,0,4"/>
+                <TextBox x:Name="TxtTitle"
+                         Tag="Введите название товара"
+                         ToolTip="Полное наименование карточки товара"
+                         MaxLength="150"
+                         Margin="0,0,0,10"/>
+
+                <Grid Margin="0,0,0,10">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="12"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <StackPanel Grid.Column="0">
+                        <TextBlock Text="Категория" Margin="0,0,0,4"/>
+                        <ComboBox x:Name="CmbCategory"
+                                  DisplayMemberPath="CategoryName"
+                                  ToolTip="Выберите категорию товара"/>
+                    </StackPanel>
+
+                    <StackPanel Grid.Column="2">
+                        <TextBlock Text="Продавец" Margin="0,0,0,4"/>
+                        <ComboBox x:Name="CmbSeller"
+                                  DisplayMemberPath="SellerName"
+                                  ToolTip="Выберите продавца маркетплейса"/>
+                    </StackPanel>
+                </Grid>
+
+                <Grid Margin="0,0,0,10">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="10"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="10"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <StackPanel Grid.Column="0">
+                        <TextBlock Text="Цена (₽)" Margin="0,0,0,4"/>
+                        <TextBox x:Name="TxtPrice"
+                                 Tag="1000"
+                                 ToolTip="Цена от 1 до 1 000 000 ₽"
+                                 MaxLength="10"
+                                 PreviewTextInput="DecimalOnly_PreviewTextInput"/>
+                    </StackPanel>
+
+                    <StackPanel Grid.Column="2">
+                        <TextBlock Text="Скидка (0–90%)" Margin="0,0,0,4"/>
+                        <TextBox x:Name="TxtDiscount"
+                                 Tag="0"
+                                 ToolTip="Размер скидки в процентах (от 0 до 90)"
+                                 MaxLength="2"
+                                 PreviewTextInput="DigitsOnly_PreviewTextInput"/>
+                    </StackPanel>
+
+                    <StackPanel Grid.Column="4">
+                        <TextBlock Text="Остаток (шт.)" Margin="0,0,0,4"/>
+                        <TextBox x:Name="TxtStock"
+                                 Tag="10"
+                                 ToolTip="Количество на складе (от 0 до 100 000)"
+                                 MaxLength="6"
+                                 PreviewTextInput="DigitsOnly_PreviewTextInput"/>
+                    </StackPanel>
+                </Grid>
+
+                <TextBlock Text="Описание товара" Margin="0,0,0,4"/>
+                <TextBox x:Name="TxtDescription"
+                         Height="80"
+                         TextWrapping="Wrap"
+                         AcceptsReturn="True"
+                         VerticalContentAlignment="Top"
+                         Padding="8"
+                         MaxLength="1000"
+                         Tag="Характеристики и описание товара..."
+                         ToolTip="Подробное описание товара (необязательно)"
+                         Margin="0,0,0,12"/>
+
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,0,18">
+                    <Image x:Name="ImgPreview" Width="70" Height="70" Stretch="Uniform" Margin="0,0,14,0"/>
+                    <Button Content="Выбрать фото"
+                            Style="{StaticResource SecondaryButton}"
+                            ToolTip="Загрузить изображение товара (.png, .jpg)"
+                            Click="BtnSelectImage_Click"/>
+                </StackPanel>
+
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                    <Button Content="Сохранить"
+                            ToolTip="Сохранить изменения в базе данных"
+                            Margin="0,0,12,0"
+                            Click="BtnSave_Click"/>
+                    <Button Content="Отмена"
+                            Style="{StaticResource SecondaryButton}"
+                            ToolTip="Закрыть окно без сохранения"
+                            Click="BtnCancel_Click"/>
+                </StackPanel>
+            </StackPanel>
+        </Border>
+    </ScrollViewer>
+</Window>

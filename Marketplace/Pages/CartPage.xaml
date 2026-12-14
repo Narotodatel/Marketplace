@@ -1,0 +1,104 @@
+﻿<Page x:Class="Marketplace.Pages.CartPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:Marketplace.Pages"
+      mc:Ignorable="d" 
+      d:DesignHeight="450" d:DesignWidth="1000"
+      Title="CartPage">
+
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <Button Grid.Row="0"
+                Content="Назад в каталог"
+                Style="{StaticResource SecondaryButton}"
+                HorizontalAlignment="Left"
+                Margin="0,0,0,14"
+                Click="BtnBack_Click"/>
+
+        <DataGrid x:Name="CartGrid"
+                  Grid.Row="1"
+                  AutoGenerateColumns="False"
+                  IsReadOnly="True"
+                  CanUserAddRows="False"
+                  HeadersVisibility="Column"
+                  RowHeight="44"
+                  FontSize="14">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Артикул" Binding="{Binding Product.Article}" Width="110"/>
+                <DataGridTextColumn Header="Наименование товара" Binding="{Binding Product.Title}" Width="*"/>
+                <DataGridTextColumn Header="Цена со скидкой" Binding="{Binding Product.FinalPriceText}" Width="150"/>
+                <DataGridTextColumn Header="Кол-во" Binding="{Binding Quantity}" Width="90"/>
+                <DataGridTextColumn Header="Сумма" Binding="{Binding SubTotal, StringFormat='{}{0:N2} ₽'}" Width="150"/>
+                <DataGridTemplateColumn Header="Действие" Width="170">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <Button Content="Удалить"
+                                    Style="{StaticResource SecondaryButton}"
+                                    Height="30"
+                                    Width="120"
+                                    Tag="{Binding Product.ProductID}"
+                                    Click="BtnRemoveItem_Click"/>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <!-- Блок выбора ПВЗ и подтверждения заказа -->
+        <Border Grid.Row="2"
+                Background="{DynamicResource CardBgBrush}"
+                BorderBrush="{DynamicResource BorderBrushMain}"
+                BorderThickness="1"
+                CornerRadius="10"
+                Padding="16"
+                Margin="0,14,0,0">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <StackPanel>
+                    <TextBlock Text="Выберите пункт выдачи заказов (доставка только в ПВЗ):"
+                               FontWeight="SemiBold"
+                               Margin="0,0,0,6"/>
+                    <ComboBox x:Name="CmbPickupPoints"
+                              Width="520"
+                              HorizontalAlignment="Left"
+                              ToolTip="Выберите удобный пункт выдачи заказов из списка">
+                        <ComboBox.ItemTemplate>
+                            <DataTemplate>
+                                <TextBlock>
+                                    <Run Text="{Binding City}" FontWeight="Bold"/>
+                                    <Run Text=", "/>
+                                    <Run Text="{Binding Address}"/>
+                                    <Run Text=" ("/>
+                                    <Run Text="{Binding WorkHours}"/>
+                                    <Run Text=")"/>
+                                </TextBlock>
+                            </DataTemplate>
+                        </ComboBox.ItemTemplate>
+                    </ComboBox>
+                </StackPanel>
+
+                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                    <TextBlock x:Name="TxtTotalSum"
+                               FontSize="18"
+                               FontWeight="Bold"
+                               VerticalAlignment="Center"
+                               Margin="0,0,18,0"/>
+                    <Button Content="Оформить заказ"
+                            ToolTip="Подтвердить заказ в выбранный пункт выдачи"
+                            Click="BtnCheckout_Click"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+    </Grid>
+</Page>

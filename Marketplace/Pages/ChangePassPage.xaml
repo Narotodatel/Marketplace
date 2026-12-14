@@ -1,0 +1,57 @@
+﻿<Page x:Class="Marketplace.Pages.ChangePassPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:Marketplace.Pages"
+      mc:Ignorable="d" 
+      Title="Смена пароля">
+
+    <Grid>
+        <Border Background="{DynamicResource CardBgBrush}"
+                BorderBrush="{DynamicResource BorderBrushMain}"
+                BorderThickness="1"
+                CornerRadius="12"
+                Padding="32"
+                Width="420"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center">
+            <StackPanel>
+                <TextBlock Text="Смена пароля"
+                           FontSize="22"
+                           FontWeight="Bold"
+                           HorizontalAlignment="Center"
+                           Margin="0,0,0,18"/>
+
+                <TextBlock Text="Текущий пароль" Margin="0,0,0,4"/>
+                <PasswordBox x:Name="PwdOld"
+                             ToolTip="Введите ваш действующий пароль"
+                             MaxLength="50"
+                             Margin="0,0,0,12"/>
+
+                <TextBlock Text="Новый пароль" Margin="0,0,0,4"/>
+                <PasswordBox x:Name="PwdNew"
+                             ToolTip="Введите новый пароль (минимум 6 символов)"
+                             MaxLength="50"
+                             Margin="0,0,0,12"/>
+
+                <TextBlock Text="Подтверждение нового пароля" Margin="0,0,0,4"/>
+                <PasswordBox x:Name="PwdConfirm"
+                             ToolTip="Повторите новый пароль"
+                             MaxLength="50"
+                             Margin="0,0,0,20"/>
+
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                    <Button Content="Сохранить"
+                            ToolTip="Применить новый пароль"
+                            Margin="0,0,10,0"
+                            Click="BtnSave_Click"/>
+                    <Button Content="Отмена"
+                            Style="{StaticResource SecondaryButton}"
+                            ToolTip="Вернуться назад без изменения пароля"
+                            Click="BtnCancel_Click"/>
+                </StackPanel>
+            </StackPanel>
+        </Border>
+    </Grid>
+</Page>
