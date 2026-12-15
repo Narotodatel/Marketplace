@@ -80,6 +80,10 @@ namespace Marketplace.Pages
             {
                 NavigationService?.Navigate(new AdminPage());
             }
+            else if (user.Roles.RoleName == "Продавец")
+            {
+                NavigationService?.Navigate(new SellerPage());
+            }
             else
             {
                 NavigationService?.Navigate(new CatalogPage());

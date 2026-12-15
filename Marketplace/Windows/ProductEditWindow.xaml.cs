@@ -57,6 +57,11 @@ namespace Marketplace.Windows
                 CmbSeller.SelectedItem = Core.Context.Sellers.FirstOrDefault(s => s.SellerID == product.SellerID);
                 LoadPreview(product.DisplayImagePath);
             }
+            if (Core.CurrentUser?.Roles?.RoleName == "Продавец" && Core.CurrentUser.SellerID.HasValue)
+            {
+                CmbSeller.SelectedItem = Core.Context.Sellers.FirstOrDefault(s => s.SellerID == Core.CurrentUser.SellerID.Value);
+                CmbSeller.IsEnabled = false;
+            }
         }
 
         private void LoadPreview(string path)
@@ -168,5 +173,7 @@ namespace Marketplace.Windows
         {
             Close();
         }
+
+
     }
 }

@@ -27,9 +27,11 @@ namespace Marketplace
         public string Email { get; set; }
         public string Phone { get; set; }
         public int RoleID { get; set; }
+        public Nullable<int> SellerID { get; set; }
     
         public virtual ICollection<Orders> Orders { get; set; }
         public virtual ICollection<Reviews> Reviews { get; set; }
         public virtual Roles Roles { get; set; }
+        public virtual Sellers Sellers { get; set; }
     }
 }

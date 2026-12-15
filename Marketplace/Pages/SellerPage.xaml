@@ -1,0 +1,76 @@
+﻿<Page x:Class="Marketplace.Pages.SellerPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:Marketplace.Pages"
+      mc:Ignorable="d" 
+      Title="Кабинет продавца">
+
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <Grid Grid.Row="0" Margin="0,0,0,12">
+            <TextBlock x:Name="TxtShopTitle"
+                       FontSize="18"
+                       FontWeight="Bold"
+                       VerticalAlignment="Center"/>
+            <Button Content="Сменить пароль"
+                    Style="{StaticResource SecondaryButton}"
+                    HorizontalAlignment="Right"
+                    Click="BtnChangePass_Click"/>
+        </Grid>
+
+        <WrapPanel Grid.Row="1" Orientation="Horizontal" Margin="0,0,0,12">
+            <TextBox x:Name="TxtSearch"
+                     Width="250"
+                     Tag="Поиск по названию или артикулу..."
+                     Margin="0,0,10,0"
+                     TextChanged="Filter_Changed"/>
+            <ComboBox x:Name="CmbCategory"
+                      Width="190"
+                      DisplayMemberPath="CategoryName"
+                      Margin="0,0,10,0"
+                      SelectionChanged="Filter_Changed"/>
+            <Button Content="Сбросить"
+                    Style="{StaticResource SecondaryButton}"
+                    Click="BtnReset_Click"/>
+        </WrapPanel>
+
+        <DataGrid x:Name="SellerProductsGrid"
+                  Grid.Row="2"
+                  AutoGenerateColumns="False"
+                  IsReadOnly="True"
+                  SelectionMode="Single"
+                  CanUserAddRows="False"
+                  RowHeight="38">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Артикул" Binding="{Binding Article}" Width="110"/>
+                <DataGridTextColumn Header="Наименование" Binding="{Binding Title}" Width="*"/>
+                <DataGridTextColumn Header="Категория" Binding="{Binding Categories.CategoryName}" Width="160"/>
+                <DataGridTextColumn Header="Цена" Binding="{Binding Price, StringFormat='{}{0:N2} ₽'}" Width="120"/>
+                <DataGridTextColumn Header="Скидка" Binding="{Binding Discount, StringFormat='{}{0}%'}" Width="85"/>
+                <DataGridTextColumn Header="Итого" Binding="{Binding FinalPriceText}" Width="120"/>
+                <DataGridTextColumn Header="Остаток" Binding="{Binding StockQuantity}" Width="90"/>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <StackPanel Grid.Row="3" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,12,0,0">
+            <Button Content="Добавить товар"
+                    Margin="0,0,10,0"
+                    Click="BtnAdd_Click"/>
+            <Button Content="Редактировать"
+                    Style="{StaticResource SecondaryButton}"
+                    Margin="0,0,10,0"
+                    Click="BtnEdit_Click"/>
+            <Button Content="Удалить товар"
+                    Style="{StaticResource SecondaryButton}"
+                    Click="BtnDelete_Click"/>
+        </StackPanel>
+    </Grid>
+</Page>

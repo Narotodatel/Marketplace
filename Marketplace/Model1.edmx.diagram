@@ -26,6 +26,7 @@
         <AssociationConnector Association="MarketplaceDBModel.FK_Reviews_Products" ManuallyRouted="false" />
         <AssociationConnector Association="MarketplaceDBModel.FK_Reviews_Users" ManuallyRouted="false" />
         <AssociationConnector Association="MarketplaceDBModel.FK_Users_Roles" ManuallyRouted="false" />
+        <AssociationConnector Association="MarketplaceDBModel.FK_Users_Sellers" />
       </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>

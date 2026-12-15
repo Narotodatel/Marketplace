@@ -66,6 +66,20 @@
                              ToolTip="Повторите введенный выше пароль"
                              MaxLength="50"
                              Margin="0,0,0,18"/>
+                <CheckBox x:Name="ChkIsSeller"
+          Content="Зарегистрироваться как продавец маркетплейса"
+          Foreground="{DynamicResource TextPrimaryBrush}"
+          Margin="0,0,0,10"
+          Checked="ChkIsSeller_Changed"
+          Unchecked="ChkIsSeller_Changed"/>
+
+                <StackPanel x:Name="SellerShopPanel" Visibility="Collapsed" Margin="0,0,0,14">
+                    <TextBlock Text="Название вашего магазина" Margin="0,0,0,4"/>
+                    <TextBox x:Name="TxtShopName"
+             Tag="Например, GadgetStore"
+             ToolTip="Укажите название магазина для витрины"
+             MaxLength="100"/>
+                </StackPanel>
 
                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
                     <Button Content="Создать аккаунт"

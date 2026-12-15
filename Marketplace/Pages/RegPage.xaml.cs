@@ -129,12 +129,37 @@ namespace Marketplace.Pages
                 return;
             }
 
-            var userRole = Core.Context.Roles.FirstOrDefault(r => r.RoleName == "Пользователь");
+           
+
+            bool isSeller = ChkIsSeller.IsChecked == true;
+            string targetRoleName = isSeller ? "Продавец" : "Пользователь";
+            var userRole = Core.Context.Roles.FirstOrDefault(r => r.RoleName == targetRoleName);
             if (userRole == null)
             {
-                MessageHelper.ShowError("В базе данных не найдена роль «Пользователь».");
+                MessageHelper.ShowError($"В базе данных не найдена роль «{targetRoleName}».");
                 return;
             }
+
+            int? sellerId = null;
+
+            if (isSeller)
+            {
+                string shopName = TxtShopName.Text.Trim();
+                if (string.IsNullOrWhiteSpace(shopName))
+                {
+                    MessageHelper.ShowWarning("Укажите название вашего магазина.");
+                    return;
+                }
+
+                var existingSeller = Core.Context.Sellers.FirstOrDefault(s => s.SellerName == shopName);
+                if (existingSeller == null)
+                {
+                    existingSeller = new Sellers { SellerName = shopName, Rating = 5.00m };
+                    Core.Context.Sellers.Add(existingSeller);
+                    Core.Context.SaveChanges();
+                }
+                sellerId = existingSeller.SellerID;
+             }   
 
             var newUser = new Users
             {
@@ -143,7 +168,8 @@ namespace Marketplace.Pages
                 Email = email,
                 Phone = phone,
                 PasswordHash = AuthHelper.ComputeSha256Hash(password),
-                RoleID = userRole.RoleID
+                RoleID = userRole.RoleID,
+                SellerID = sellerId
             };
 
             Core.Context.Users.Add(newUser);
@@ -156,6 +182,11 @@ namespace Marketplace.Pages
         private void BtnBack_Click(object sender, RoutedEventArgs e)
         {
             NavigationService?.Navigate(new AuthPage());
+        }
+
+        private void ChkIsSeller_Changed(object sender, RoutedEventArgs e)
+        {
+            SellerShopPanel.Visibility = ChkIsSeller.IsChecked == true ? Visibility.Visible : Visibility.Collapsed;
         }
     }
 }

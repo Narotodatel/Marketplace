@@ -17,6 +17,7 @@ namespace Marketplace
         public Sellers()
         {
             this.Products = new HashSet<Products>();
+            this.Users = new HashSet<Users>();
         }
     
         public int SellerID { get; set; }
@@ -24,5 +25,6 @@ namespace Marketplace
         public decimal Rating { get; set; }
     
         public virtual ICollection<Products> Products { get; set; }
+        public virtual ICollection<Users> Users { get; set; }
     }
 }

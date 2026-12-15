@@ -160,6 +160,9 @@
     <Compile Include="Pages\RegPage.xaml.cs">
       <DependentUpon>RegPage.xaml</DependentUpon>
     </Compile>
+    <Compile Include="Pages\SellerPage.xaml.cs">
+      <DependentUpon>SellerPage.xaml</DependentUpon>
+    </Compile>
     <Compile Include="PickupPoints.cs">
       <DependentUpon>Model1.tt</DependentUpon>
     </Compile>
@@ -224,6 +227,10 @@
       <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="Pages\RegPage.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Pages\SellerPage.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
@@ -304,6 +311,21 @@
       <DependentUpon>Model1.edmx</DependentUpon>
       <LastGenOutput>Model1.cs</LastGenOutput>
     </Content>
+    <Resource Include="res\Bag.jpg" />
+    <Resource Include="res\cofevarka.jpg" />
+    <Resource Include="res\dumbbells.jpg" />
+    <Resource Include="res\Headphones.jpg" />
+    <Resource Include="res\Hoody.jpg" />
+    <Resource Include="res\KeramicDish.jpg" />
+    <Resource Include="res\keyboard.jpg" />
+    <Resource Include="res\kovrik.jpg" />
+    <Resource Include="res\Lamp.jpg" />
+    <Resource Include="res\powerbank.jpg" />
+    <Resource Include="res\robot_cleaner.jpg" />
+    <Resource Include="res\Rug.jpg" />
+    <Resource Include="res\smartchainik.jpg" />
+    <Resource Include="res\smartwatch.jpg" />
+    <Resource Include="res\sneakers.jpg" />
     <Resource Include="Resources\pucture.jpg" />
   </ItemGroup>
   <ItemGroup>
