@@ -8,7 +8,7 @@ namespace Marketplace
 {
     internal class Core
     {
-        public static MarketplaceDBEntities Context = new MarketplaceDBEntities();
+        public static MarketplaceDB1Entities Context = new MarketplaceDB1Entities();
         public static Users CurrentUser { get; set; }
         public static bool IsGuest { get; set; }
     }

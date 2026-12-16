@@ -13,10 +13,10 @@ namespace Marketplace
     using System.Data.Entity;
     using System.Data.Entity.Infrastructure;
     
-    public partial class MarketplaceDBEntities : DbContext
+    public partial class MarketplaceDB1Entities : DbContext
     {
-        public MarketplaceDBEntities()
-            : base("name=MarketplaceDBEntities")
+        public MarketplaceDB1Entities()
+            : base("name=MarketplaceDB1Entities")
         {
         }
     
